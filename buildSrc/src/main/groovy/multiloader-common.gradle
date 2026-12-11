@@ -12,14 +12,14 @@ base {
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 
     withSourcesJar()
     withJavadocJar()
 }
 
 repositories {
-    mavenLocal();
+    mavenLocal()
     mavenCentral()
 
     exclusiveContent {
@@ -95,6 +95,11 @@ repositories {
     maven {
         name = "Shedaniel Maven"
         url = "https://maven.shedaniel.me/"
+    }
+
+    maven {
+        name = "SleepingTown Maven"
+        url = "https://repo.sleeping.town/"
     }
 }
 

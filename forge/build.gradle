@@ -38,7 +38,7 @@ legacyForge {
         configureEach {
             ideName = "${mod_name} Forge ${it.name.capitalize()}"
             gameDirectory = project.file("run/${it.name}")
-            jvmArguments = ["-Xms12G", "-Xmx16G", "-XX:+UseG1GC", "-XX:+UnlockExperimentalVMOptions",
+            jvmArguments = ["-Xms4G", "-Xmx10G", "-XX:+UseG1GC", "-XX:+UnlockExperimentalVMOptions",
                             "-XX:MaxGCPauseMillis=100", "-XX:+DisableExplicitGC", "-XX:TargetSurvivorRatio=90",
                             "-XX:G1NewSizePercent=35", "-XX:G1MaxNewSizePercent=60",
                             "-XX:G1MixedGCLiveThresholdPercent=50", "-XX:+AlwaysPreTouch", "-Dterminal.ansi=true",
@@ -52,6 +52,8 @@ legacyForge {
 
         client {
             client()
+
+            disableIdeRun()
         }
 
         data {
@@ -98,12 +100,13 @@ dependencies {
     jarJar(implementation("org.javassist:javassist:${javassist_version}")) // We need this for the compiled jar, had to debug a remote prod instance just to discover ts
 
     // Dependencies (Optional)
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${forge_jei_version}")
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-forge-api:${forge_jei_version}")
+    modCompileOnly("dev.emi:emi-forge:${forge_emi_version}:api")
+    modRuntimeOnly("dev.emi:emi-forge:${forge_emi_version}")
 
-    modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${forge_jei_version}")
+    modRuntimeOnly("curse.maven:emi-ores-974009:${forge_emi_ores_version}")
+    modImplementation("curse.maven:emi-quickindex-1734549:9274541") // Temp
 
-    modImplementation("curse.maven:just-enough-effect-descriptions-jeed-532286:${forge_jeed_version}")
+    modRuntimeOnly("curse.maven:uei-1630244:${forge_uei_version}")
 
     modImplementation("curse.maven:configured-457570:${forge_configured_version}")
     modImplementation("curse.maven:catalogue-459701:${forge_catalogue_version}")
@@ -125,17 +128,16 @@ publishMods {
     file = reobfJar.archiveFile
     changelog = file("CHANGELOG.md").getText()
     version = mod_version
-    displayName = "${mod_name} v${minecraft_version}-${mod_version} [Neo/Forge]"
+    displayName = "${mod_name} v${minecraft_version}-${mod_version} [Forge]"
     type = STABLE
 
     modLoaders.add("forge")
-    modLoaders.add("neoforge")
 
     curseforge {
         projectId = ""
         projectSlug = "aleph-api"
         accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
-        announcementTitle = "New ${mod_name} [Neo/Forge] CurseForge Release - v${mod_version} for MC ${minecraft_version}"
+        announcementTitle = "New ${mod_name} [Forge] CurseForge Release - v${mod_version} for MC ${minecraft_version}"
         clientRequired = true
         serverRequired = true
 
@@ -146,7 +148,7 @@ publishMods {
     modrinth {
         projectId = ""
         accessToken = providers.environmentVariable("MODRINTH_API_KEY")
-        announcementTitle = "New ${mod_name} [Neo/Forge] Modrinth Release - v${mod_version} for MC ${minecraft_version}"
+        announcementTitle = "New ${mod_name} [Forge] Modrinth Release - v${mod_version} for MC ${minecraft_version}"
 
         getMinecraftVersions().add(minecraft_version)
     }
